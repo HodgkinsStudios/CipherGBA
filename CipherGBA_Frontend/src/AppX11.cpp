@@ -169,10 +169,10 @@ class App {
     enum Cmd {
         LoadRom=1,LoadBios,ResetRom,Quit,FullScreen,Windowed,InputConfig,
         FullScreenStretch,Mute,Speed100,Speed50,Speed25,Screenshot,
-        SaveState,LoadState,Slot1,Slot2,Slot3,Slot4,RecordVideo,StopVideo,Pause,
+        SaveState,LoadState,Slot1,Slot2,Slot3,Slot4,Slot5,RecordVideo,StopVideo,Pause,
         TasRecord,TasStop,TasPlayback,TasPlaybackStop,TasReset,
         CheatsConfig,CheatsEnabled,Info,RecordToast,RecordTimer,CustomVideoDir,
-        Audio1,Audio2,Audio3,Audio4,Audio5,Audio6,ResetToHle
+        Audio1,Audio2,Audio3,Audio4,Audio5,Audio6,ResetToHle,DefaultVideoDir
     };
     enum Panel { Game, Controller, Cheats, About };
     struct Item {std::string text;int cmd=0,submenu=0;bool separator=false;};
@@ -248,19 +248,15 @@ class App {
     static Item separator(){return {"",0,0,true};}
     void buildMenus(){
         menus_={
-            {"File",{action("Load ROM...",LoadRom),action("Load BIOS...",LoadBios),action("Reset ROM",ResetRom),separator(),action("Quit",Quit)}},
+            {"File",{action("Load ROM",LoadRom),action("Reset",ResetRom),action("Load GBA BIOS",LoadBios),action("Quit",Quit)}},
             {"Input",{branch("GBA Controller",2)}},
-            {"Configure",{action("Controller Input",InputConfig),action("Record With Toast",RecordToast),
-                action("Record With Timer",RecordTimer),action("Custom AVI Output Location...",CustomVideoDir),branch("Emulator Speed",4)}},
-            {"System",{action("Full Screen",FullScreen),action("Full Screen (Stretched)",FullScreenStretch),
-                action("Windowed",Windowed),action("Pause / Resume",Pause),separator(),action("Mute",Mute),branch("APU",5),
-                action("Save State",SaveState),action("Load State",LoadState),branch("Save State Slot",6),
-                action("Screenshot",Screenshot),separator(),action("Record AVI",RecordVideo),action("Stop Recording",StopVideo)}},
-            {"TAS",{action("Record Inputs",TasRecord),action("Stop Recording Inputs",TasStop),
-                action("View Recorded Inputs",TasPlayback),action("Stop Viewing Inputs",TasPlaybackStop),
-                action("Reset Before Input Recording",TasReset)}},
+            {"Configure",{action("Controller Input",InputConfig),action("Full Screen",FullScreen),action("Full Screen (Stretched)",FullScreenStretch),action("Windowed",Windowed),branch("Emulator Speed",4)}},
+            {"System",{action("Pause Emulation",Pause),action("Save State",SaveState),action("Load State",LoadState),branch("Save State Slot",6)}},
+            {"Record",{action("Record",RecordVideo),action("Screenshot",Screenshot),action("Stop Recording",StopVideo),action("Record With Toast",RecordToast),action("Record With Timer",RecordTimer),action("Configure Output Location",CustomVideoDir),action("Set Default Output Location",DefaultVideoDir)}},
+            {"Audio",{action("Mute",Mute),branch("GBA Audio Channels",5)}},
+            {"TAS",{action("Record Inputs",TasRecord),action("Stop Recording Inputs",TasStop),action("View Recorded Inputs",TasPlayback),action("Stop Viewing Inputs",TasPlaybackStop),action("Reset Before Input Recording",TasReset)}},
             {"Cheats",{action("Configure GBA Cheat Codes",CheatsConfig),action("Enable Cheats",CheatsEnabled)}},
-            {"Help",{action("Info",Info)}}
+            {"Help",{action("About",Info)}}
         };
     }
     std::vector<Item> submenuItems(int id)const{
@@ -269,7 +265,7 @@ class App {
             case 4:return {action("100%",Speed100),action("50%",Speed50),action("25%",Speed25)};
             case 5:return {action("PSG Square 1",Audio1),action("PSG Square 2",Audio2),action("PSG Wave",Audio3),
                 action("PSG Noise",Audio4),action("Direct Sound A",Audio5),action("Direct Sound B",Audio6)};
-            case 6:return {action("1",Slot1),action("2",Slot2),action("3",Slot3),action("4",Slot4)};
+            case 6:return {action("1",Slot1),action("2",Slot2),action("3",Slot3),action("4",Slot4),action("5",Slot5)};
         }
         return {};
     }
@@ -388,17 +384,23 @@ class App {
     }
     void stopAvi(){if(!avi_.active())return;avi_.stop();if(recordToast_)notice("AVI SAVED");}
     int textWidth(const std::string& s)const{return font_?XTextWidth(font_,s.c_str(),int(s.size())):int(s.size())*9;}
-    int rootWidth(unsigned idx)const{return textWidth(menus_[idx].title)+36;}
-    int rootX(unsigned idx)const{int x=0;for(unsigned i=0;i<idx;++i)x+=rootWidth(i);return x;}
-    int dropdownWidth(int which)const{int n=260;for(const auto& i:menus_[which].items)n=std::max(n,textWidth(i.text)+73);return n;}
+    int rootWidth(unsigned idx)const{return textWidth(menus_[idx].title)+28;}
+    int rootX(unsigned idx)const{int x=8;for(unsigned i=0;i<idx;++i)x+=rootWidth(i);return x;}
+    int dropdownWidth(int which)const{int n=374;for(const auto& i:menus_[which].items)n=std::max(n,textWidth(i.text)+73);return n;}
+    bool itemEnabled(int cmd)const{
+        if(cmd==StopVideo)return avi_.active();
+        if(cmd==RecordVideo||cmd==RecordToast||cmd==RecordTimer||cmd==CustomVideoDir||cmd==DefaultVideoDir)return !avi_.active();
+        return true;
+    }
     bool itemChecked(int cmd)const{
+        if(cmd==DefaultVideoDir)return recordingsDir_==paths_.dataDirectory/"recordings";
         if(cmd==Mute)return muted_;
         if(cmd==Pause)return paused_;
         if(cmd==FullScreen)return fullscreen_&&!stretched_;
         if(cmd==FullScreenStretch)return fullscreen_&&stretched_;
         if(cmd==Windowed)return !fullscreen_;
         if(cmd==Speed100||cmd==Speed50||cmd==Speed25)return speed_==(cmd==Speed100?100:cmd==Speed50?50:25);
-        if(cmd>=Slot1&&cmd<=Slot4)return slot_==cmd-Slot1+1;
+        if(cmd>=Slot1&&cmd<=Slot5)return slot_==cmd-Slot1+1;
         if(cmd>=Audio1&&cmd<=Audio6)return core_.audioChannelMask()&(1u<<(cmd-Audio1));
         if(cmd==CheatsEnabled)return cheatsOn_;
         if(cmd==TasReset)return tasReset_;
@@ -438,7 +440,7 @@ public:
         font_=XLoadQueryFont(dpy_,"-*-helvetica-bold-r-normal--18-*-*-*-*-*-iso8859-1");
         if(!font_)font_=XLoadQueryFont(dpy_,"9x15");
         if(font_)XSetFont(dpy_,gc_,font_->fid);
-        XSizeHints sh{};sh.flags=PMinSize;sh.min_width=730;sh.min_height=540;XSetWMNormalHints(dpy_,win_,&sh);
+        XSizeHints sh{};sh.flags=PMinSize;sh.min_width=900;sh.min_height=700;XSetWMNormalHints(dpy_,win_,&sh);
         XkbSetDetectableAutoRepeat(dpy_,True,nullptr);XMapWindow(dpy_,win_);resize(w_,h_);
         for(int i=1;i<argc;++i){const std::string a=argv[i];
             if(a=="--rom"&&i+1<argc)loadRom(argv[++i]);
@@ -508,7 +510,7 @@ public:
                             audioQueueMsMax_=std::max(audioQueueMsMax_,queuedMs);
                             ++audioQueueSamples_;
                         }
-                        if(avi_.active()){avi_.append(core_.framebuffer().data());++recordingFrames_;}
+                        if(avi_.active()){avi_.append(core_.framebuffer().data());++recordingFrames_;if(recordTimer_&&recordingFrames_%60==0)dirty_=true;}
                         const double factor=double(speed_)/100.0;
                         nextFrame+=std::chrono::duration_cast<Clock::duration>(std::chrono::duration<double>(FrameDuration/factor));
                         if(nextFrame<now-std::chrono::milliseconds(80))nextFrame=now;
@@ -727,7 +729,7 @@ private:
     void button(int x,int y,int w,int h,const std::string& text,bool active=false){rect(x,y,w,h,active?0x285580:0x23384b);stroke(x,y,w,h,0x557da1);label(x+12,y+h/2+6,text,0xe9f2ff);}
     void resize(int w,int h){w_=std::max(1,w);h_=std::max(1,h);if(back_)XFreePixmap(dpy_,back_);
         back_=XCreatePixmap(dpy_,win_,unsigned(w_),unsigned(h_),unsigned(DefaultDepth(dpy_,DefaultScreen(dpy_))));dirty_=true;}
-    bool barVisible()const{return !fullscreen_||showMenuInFullscreen_||menu_>=0||my_<Bar;}
+    bool barVisible()const{return panel_!=Game||!fullscreen_||showMenuInFullscreen_||menu_>=0||my_<Bar;}
     void renderFrame(){
         if(!core_.cartridge().loaded())return;
         constexpr int srcW=GbaCore::Width,srcH=GbaCore::Height;
@@ -804,32 +806,32 @@ private:
     }
     void renderMenus(){
         if(!barVisible())return;
-        rect(0,0,w_,Bar,0x182330);rect(0,Bar-1,w_,1,0x486988);
+        rect(0,0,w_,Bar,0x0f1926);rect(0,Bar-1,w_,1,0x486988);
         for(unsigned i=0;i<menus_.size();i++){
             const int x=rootX(i),width=rootWidth(i);
-            if(menu_==int(i)||(mx_>=x&&mx_<x+width&&my_<Bar))rect(x,0,width,Bar,menu_==int(i)?0x2d4c6d:0x22405e);
+            if(menu_==int(i)||(mx_>=x&&mx_<x+width&&my_<Bar))rect(x,0,width,Bar,menu_==int(i)?0x224c70:0x224c70);
             label(x+17,Bar-13,menus_[i].title,0xeef3f8);
         }
         if(menu_<0||menu_>=int(menus_.size()))return;
-        const auto& items=menus_[menu_].items;const int x=rootX(menu_),width=dropdownWidth(menu_);
+        const auto& items=menus_[menu_].items;const int x=std::min(rootX(menu_),std::max(0,w_-dropdownWidth(menu_))),width=dropdownWidth(menu_);
         const int bottom=Bar+int(items.size())*MenuRowH;
-        rect(x,Bar,width,bottom-Bar,0x131c27);stroke(x,Bar,width,bottom-Bar,0x486887);
+        rect(x,Bar,width,bottom-Bar,0x121e2d);stroke(x,Bar,width,bottom-Bar,0x486887);
         for(unsigned i=0;i<items.size();i++){
             const int rowY=Bar+int(i)*MenuRowH;const auto& item=items[i];
             if(item.separator){rect(x+13,rowY+MenuRowH/2,width-26,1,0x485b6e);continue;}
-            if(int(i)==hover_)rect(x+1,rowY,width-2,MenuRowH,0x265580);
-            if(itemChecked(item.cmd))label(x+13,rowY+22,"X",0xffda5b);
-            label(x+35,rowY+22,item.text,0xf0f5fa);
+            if(int(i)==hover_)rect(x+1,rowY,width-2,MenuRowH,0x2d5b84);
+            if(itemChecked(item.cmd))label(x+13,rowY+22,"[X]",0xe8eff5);
+            label(x+45,rowY+22,item.text,itemEnabled(item.cmd)?0xf0f5fa:0x718092);
             if(item.submenu)label(x+width-21,rowY+22,">",0xb4cfe5);
         }
         if(submenu_>=0&&submenu_<int(items.size())&&items[submenu_].submenu){
             const auto child=submenuItems(items[submenu_].submenu);
-            const int sx=std::min(x+width,w_-222),sy=Bar+submenu_*MenuRowH,sw=222;
-            rect(sx,sy,sw,int(child.size())*MenuRowH,0x131c27);stroke(sx,sy,sw,int(child.size())*MenuRowH,0x486887);
+            const int sx=(x+width+260<=w_?x+width:std::max(0,x-260)),sy=Bar+submenu_*MenuRowH,sw=260;
+            rect(sx,sy,sw,int(child.size())*MenuRowH,0x121e2d);stroke(sx,sy,sw,int(child.size())*MenuRowH,0x486887);
             for(unsigned i=0;i<child.size();i++){
                 const int yy=sy+int(i)*MenuRowH;
-                if(int(i)==subHover_)rect(sx+1,yy,sw-2,MenuRowH,0x265580);
-                if(itemChecked(child[i].cmd))label(sx+13,yy+22,"X",0xffda5b);
+                if(int(i)==subHover_)rect(sx+1,yy,sw-2,MenuRowH,0x2d5b84);
+                if(itemChecked(child[i].cmd))label(sx+13,yy+22,"[X]",0xe8eff5);
                 label(sx+35,yy+22,child[i].text,0xf1f6fb);
             }
         }
@@ -866,7 +868,7 @@ private:
             const int logoH=logoW*artwork::kAboutArtwork.height/artwork::kAboutArtwork.width;
             drawAboutBrand((w_-logoW)/2,Bar+15,logoW);
             const int baseline=Bar+logoH+54;
-            label(28,baseline,"CipherGBA v0.3.0  |  C++17  |  HodgkinsStudios",0xe2edff);
+            label(28,baseline,"CipherGBA v" CIPHERGBA_VERSION "  |  C++17  |  HodgkinsStudios",0xe2edff);
             label(28,baseline+34,"Game Boy Advance Emulator  -  Linux X11/XWayland",0xcbd9e9);
             label(28,baseline+68,"ARM7TDMI  |  Integrated HLE or user-supplied original BIOS",0xcbd9e9);
             label(28,baseline+102,"suite.gba: 6,994 / 6,998 in both BIOS modes; 4 HBlank cases unresolved",0x9ebbd6);
@@ -934,8 +936,8 @@ private:
     }
     void resetRom(){if(!core_.cartridge().loaded())return;std::string e;core_.flushSave(e);
         core_.reset();audio_.reset();tasRecording_=tasPlayback_=false;notice("GBA RESET");}
-    void execute(int cmd){menu_=-1;submenu_=-1;hover_=subHover_=-1;dirty_=true;
-        if(cmd>=Slot1&&cmd<=Slot4){slot_=cmd-Slot1+1;notice("STATE SLOT "+std::to_string(slot_));return;}
+    void execute(int cmd){if(!itemEnabled(cmd))return;menu_=-1;submenu_=-1;hover_=subHover_=-1;dirty_=true;
+        if(cmd>=Slot1&&cmd<=Slot5){slot_=cmd-Slot1+1;notice("STATE SLOT "+std::to_string(slot_));return;}
         if(cmd>=Audio1&&cmd<=Audio6){core_.setAudioChannelMask(core_.audioChannelMask()^(1u<<(cmd-Audio1)));
             notice("GBA AUDIO CHANNEL TOGGLED");return;}
         switch(cmd){
@@ -966,6 +968,7 @@ private:
             case CheatsEnabled:cheatsOn_=!cheatsOn_;break;
             case RecordToast:recordToast_=!recordToast_;break;
             case RecordTimer:recordTimer_=!recordTimer_;break;
+            case DefaultVideoDir:recordingsDir_=paths_.dataDirectory/"recordings";notice("DEFAULT RECORDING FOLDER RESTORED");break;
             case CustomVideoDir:{const auto dir=selectFile(2,recordingsDir_);
                 if(!dir.empty()){recordingsDir_=dir;notice("RECORDING FOLDER UPDATED");}break;}
             case Info:panel_=About;break;
@@ -1005,16 +1008,16 @@ private:
         return false;
     }
     void click(int x,int y){
-        if(panel_!=Game&&y>=Bar){panelClick(x,y);return;}
+        if(panel_!=Game&&menu_<0&&y>=Bar){panelClick(x,y);return;}
         if(y<Bar){int chosen=-1;for(unsigned i=0;i<menus_.size();i++)if(x>=rootX(i)&&x<rootX(i)+rootWidth(i)){chosen=int(i);break;}
             if(chosen>=0){if(menu_==chosen){menu_=-1;submenu_=-1;}else{menu_=chosen;submenu_=-1;hover_=-1;}}
             else{menu_=-1;submenu_=-1;}dirty_=true;return;}
         if(menu_>=0){
-            const int left=rootX(menu_),width=dropdownWidth(menu_);
+            const int left=std::min(rootX(menu_),std::max(0,w_-dropdownWidth(menu_))),width=dropdownWidth(menu_);
             if(submenu_>=0){
                 const auto& parent=menus_[menu_].items[submenu_];const auto child=submenuItems(parent.submenu);
-                const int sx=std::min(left+width,w_-222),sy=Bar+submenu_*MenuRowH;
-                if(x>=sx&&x<sx+222&&y>=sy&&y<sy+int(child.size())*MenuRowH){
+                const int sx=(left+width+260<=w_?left+width:std::max(0,left-260)),sy=Bar+submenu_*MenuRowH;
+                if(x>=sx&&x<sx+260&&y>=sy&&y<sy+int(child.size())*MenuRowH){
                     execute(child[(y-sy)/MenuRowH].cmd);return;
                 }
             }
@@ -1035,7 +1038,7 @@ private:
             if(y<Bar){for(unsigned i=0;i<menus_.size();i++)if(x>=rootX(i)&&x<rootX(i)+rootWidth(i)){
                 if(menu_!=int(i)){menu_=int(i);submenu_=-1;hover_=-1;dirty_=true;}break;}
             }else{
-                const int left=rootX(menu_),width=dropdownWidth(menu_);
+                const int left=std::min(rootX(menu_),std::max(0,w_-dropdownWidth(menu_))),width=dropdownWidth(menu_);
                 const auto& list=menus_[menu_].items;
                 int row=-1,sub=-1;
                 if(x>=left&&x<left+width&&y>=Bar&&y<Bar+int(list.size())*MenuRowH){
@@ -1045,8 +1048,8 @@ private:
                 if(sub!=-1&&sub!=submenu_){submenu_=sub;dirty_=true;}
                 else if(row>=0&&!list[row].submenu&&submenu_!=-1){submenu_=-1;dirty_=true;}
                 if(submenu_>=0){const auto children=submenuItems(list[submenu_].submenu);
-                    const int sx=std::min(left+width,w_-222),sy=Bar+submenu_*MenuRowH;
-                    const int next=(x>=sx&&x<sx+222&&y>=sy&&y<sy+int(children.size())*MenuRowH)?(y-sy)/MenuRowH:-1;
+                    const int sx=(left+width+260<=w_?left+width:std::max(0,left-260)),sy=Bar+submenu_*MenuRowH;
+                    const int next=(x>=sx&&x<sx+260&&y>=sy&&y<sy+int(children.size())*MenuRowH)?(y-sy)/MenuRowH:-1;
                     if(next!=subHover_){subHover_=next;dirty_=true;}
                 }
             }
@@ -1112,6 +1115,9 @@ private:
                 }
                 if(panel_!=Game&&key==XK_Escape){panel_=Game;dirty_=true;break;}
                 if(key==XK_Escape&&menu_>=0){menu_=submenu_=-1;dirty_=true;break;}
+                if(key==XK_Escape){if(!fullscreen_)fullscreen(true,false);else if(!stretched_)fullscreen(true,true);else fullscreen(false,false);break;}
+                if(key==XK_F11){fullscreen(!fullscreen_,false);break;}
+                if(key==XK_F6){execute(Slot1+slot_%5);break;}
                 if(key==XK_F5){captureSlot();break;}
                 if(key==XK_F8){restoreSlot();break;}
                 if(key==XK_F9){writeScreenshot();break;}
@@ -1128,9 +1134,9 @@ private:
 int main(int argc,char** argv){
         for(int i=1;i<argc;++i){
             const std::string arg=argv[i];
-            if(arg=="--version"){std::puts("CipherGBA v0.3.0");return 0;}
+            if(arg=="--version"){std::puts("CipherGBA v" CIPHERGBA_VERSION);return 0;}
             if(arg=="--help"){
-                std::puts("CipherGBA v0.3 - GBA emulator for Linux");
+                std::puts("CipherGBA v" CIPHERGBA_VERSION " - GBA emulator for Linux");
                 std::puts("Usage: CipherGBA [--rom PATH] [--bios PATH] [--help] [--version]");
                 std::puts("Without --bios, the integrated HLE BIOS is used unless a saved BIOS is installed.");
                 return 0;

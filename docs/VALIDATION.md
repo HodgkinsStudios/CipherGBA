@@ -29,4 +29,4 @@ The suite ROM SHA-256 was `8cf68cd31c5468a70aca8a1c5b63dc372fe755c40b446cf6aa6d0
 - Interactive full-game compatibility or full-speed operation across all hosts.
 - Apple notarization; the package workflow performs only ad-hoc signing.
 
-The fresh `main` branch CI workflow must finish successfully before the manual GitHub release publication workflow is used. It produces independently named platform packages and a SHA-256 manifest, and the publication job checks that it uses artifacts from exactly the current `main` commit.
+The preceding results are historical and do not describe the current release workflow. See [0.4 release verification](RELEASE_0.4_VALIDATION.md) for current results.

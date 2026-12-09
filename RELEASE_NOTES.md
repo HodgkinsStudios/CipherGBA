@@ -1,25 +1,13 @@
-# CipherGBA v0.3.0 — Release notes
+# CipherGBA 0.4.0
 
-**HodgkinsStudios · [Official release](https://github.com/HodgkinsStudios/CipherGBA/releases/tag/v0.3.0)**
+Linux-only desktop release featuring a redesigned CipherSMS-inspired interface. The existing GBA emulation core is unchanged.
 
-## Desktop interface
+- Nine-menu desktop layout, five save-state slots, individual audio-channel controls and recording options.
+- Three display modes with ESC cycling; recording controls respect active capture state.
+- Linux x86_64 package; Windows, macOS, Flatpak and AppImage builds are no longer maintained in this version.
 
-- Consistent **File / Input / Configure / System / TAS / Cheats / Help** menus on native Linux X11 and portable SDL2 builds.
-- Dark emulator viewport, compact menu/status bars, and in-window controller configuration, cheat management, and About screen.
-- Keyboard and gamepad bindings, including SDL2 controller button/axis remapping.
-- Windowed, fullscreen, stretched display, audio controls, game saves/states, screenshots, TAS input movies, and AVI capture.
-- No fast-forward or rewind controls. Application artwork is reserved for icons, documentation, and About.
+## Installation
 
-## Packages and verification
+Extract the Linux tarball, keep the executable and shared core library together, and launch `./CipherGBA`. On Ubuntu install the runtime dependencies with `sudo apt install libx11-6 libxext6 zlib1g libsdl2-2.0-0 libgtk-3-0`.
 
-Distributions are available for **Windows x64, macOS Intel/Apple Silicon, Linux X11, Linux AppImage, and Linux Flatpak**, plus complete source and an all-platform archive. Each package has an entry in the SHA-256 manifest.
-
-Automated build, packaging, and selected smoke checks passed before publication. Real-device GUI, audio, controller, and performance acceptance remain separate manual verification tasks.
-
-## Emulator accuracy
-
-The existing emulator core was not changed for this interface release. The previously recorded BIOS/HLE suite result remains **6,994/6,998 scored checks in each BIOS mode** with four unresolved HBlank cases. It is not a universal hardware-accuracy guarantee.
-
-CipherGBA does not include Nintendo ROMs or BIOS firmware. macOS binaries are ad-hoc signed and not notarized.
-
-For current installation and build instructions, read the [README](README.md). For prior release changes, see [Changelog](CHANGELOG.md), [Frontend](docs/FRONTEND.md), and [Platform acceptance](docs/PLATFORM_ACCEPTANCE.md).
+The historical accuracy baseline is 6,994/6,998 scored checks in each BIOS mode; four HBlank checks remain unresolved. This release does not claim a new complete accuracy run or full real-device acceptance. ROMs and BIOS images are not included.

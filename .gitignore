@@ -40,10 +40,5 @@ results/
 records/
 screenshots/
 
-# Cross-platform packaging outputs (never commit generated artifacts)
+# Generated release packages
 /dist/
-/flatpak-build/
-/flatpak-repo/
-/.flatpak-builder/
-*.AppImage
-*.flatpak

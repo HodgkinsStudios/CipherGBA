@@ -8,9 +8,9 @@ CipherGBA aims for native GBA timing (approximately 59.73 emulated frames per se
 | PPU | Scanline rendering and layered BG/OBJ composition fast paths | Mid-scanline writes and complete video regressions |
 | Audio | GBA APU generation with host audio output | Stable latency/pacing and playback across devices |
 | Event scheduling | Timers, DMA, IRQ coordination and fast paths | Additional cycle-level edge cases and priority ordering |
-| Display | Linux X11 shared-memory presentation and portable SDL2 | Fullscreen/windowed performance and compositor-specific paths |
+| Display | Linux X11 shared-memory presentation | Fullscreen/windowed performance and compositor-specific paths |
 | Compiler | Release/LTO, optional local CPU tuning | Representative real-game speed benchmarks on target hardware |
-| Portability | Windows, macOS, X11, AppImage and Flatpak recipes | Clean-device interactive acceptance on every platform |
+| Portability | Linux X11 build | Clean-device interactive acceptance on Ubuntu desktop |
 
 ## Technical safeguards
 

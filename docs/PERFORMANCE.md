@@ -14,7 +14,7 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
 cmake --build build --target CipherGBA -j 2
 ```
 
-CI builds use a portable configuration. The SDL2 frontend links the core static library; the X11 frontend loads the separate shared library.
+CI builds use a portable configuration. The X11 frontend loads the separate shared library.
 
 ## Linux X11 instrumentation
 

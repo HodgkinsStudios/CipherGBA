@@ -2,12 +2,14 @@
 
 A record of significant CipherGBA releases and maintenance updates. The [README](README.md) describes the current project; this document retains version history.
 
-## Unreleased — documentation maintenance
+## v0.4.0 — release candidate (not published)
 
-- Refreshed and reorganized the main README, preserving the HodgkinsStudios logo at the top.
-- Moved historical release and frontend-transition explanations out of the current README.
-- Updated platform, frontend, verification, and publishing documentation for clarity.
-- Documentation-only change: **no new version, release tag, binaries, or emulator code changes**.
+- Redesigned the native Linux frontend around the CipherSMS-inspired nine-menu layout and dark palette.
+- Added five save-state slots, individual audio-channel controls, recording controls and output-directory reset.
+- Added recording-option locking and disabled Stop while idle; ESC cycles three display modes.
+- Removed non-Linux desktop builds and distribution packaging. Historical releases remain unchanged.
+- Prepared Linux x86_64 CI, release packaging and regression checks; the GBA emulation core remains unchanged.
+- Refreshed documentation and retained the canonical logo.
 
 ## [v0.3.0](https://github.com/HodgkinsStudios/CipherGBA/releases/tag/v0.3.0) — 2026-11-16
 
@@ -41,4 +43,4 @@ A record of significant CipherGBA releases and maintenance updates. The [README]
 - Established unified application-logo branding and cross-platform CI artifact packaging.
 - Documented the original **6,994/6,998** scored test-suite baseline in each BIOS mode and four unresolved HBlank cases.
 
-Historical implementation details remain in [Frontend design provenance](docs/FRONTEND_CLASSIC_V01.md) and [Local verification record](docs/VALIDATION.md).
+Historical implementation details remain in [Local verification record](docs/VALIDATION.md).

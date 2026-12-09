@@ -1,29 +1,79 @@
-name: Linux build
+name: Linux build and release
 on:
   push:
     branches: [main]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake zlib1g-dev libx11-dev
+          sudo apt-get install -y build-essential cmake zlib1g-dev libx11-dev python3 libsdl2-2.0-0 libgtk-3-0 xvfb xauth x11-utils ffmpeg
       - name: Configure portable Release
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCIPHERGBA_NATIVE_TUNING=OFF -DPIXELGBA_ENABLE_LTO=ON
-      - name: Build emulator and required libraries only
-        run: cmake --build build --target CipherGBA -j 2
-      - name: CLI smoke check
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCIPHERGBA_NATIVE_TUNING=OFF -DPIXELGBA_ENABLE_LTO=ON -DCIPHERGBA_BUILD_PERSISTENCE_SMOKE=ON
+      - name: Build
+        run: cmake --build build -j 2
+      - name: Regression tests
         run: |
           bin/CipherGBA --version
           bin/CipherGBA --help
-      - name: Shared core dependencies
+          build/persistence-tools/CipherGBA_CpuPhaseSmoke
+          build/persistence-tools/CipherGBA_PersistenceSmoke "$(mktemp -d)"
+          python3 .github/scripts/verify_branding_assets.py
+          c++ -std=c++17 -I CipherGBA_Frontend/src .github/scripts/avi_smoke.cpp -o build/avi-smoke
+          build/avi-smoke build/smoke.avi
+          python3 .github/scripts/check_avi.py build/smoke.avi
+          python3 .github/scripts/create_smoke_rom.py build/smoke.gba
+          xvfb-run -a bash .github/scripts/gui_smoke.sh bin/CipherGBA build/smoke.gba
+      - name: Package and verify
+        env:
+          PUBLISH_040: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[prerelease v0.4.0]') }}
         run: |
-          ldd bin/CipherGBA
-          ldd bin/libCipherGBA_Core.so.1
+          bash packaging/linux/package_release.sh
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "$(bin/CipherGBA --version)" = "CipherGBA $GITHUB_REF_NAME"
+          elif [[ "$GITHUB_REF" == refs/heads/main && "$PUBLISH_040" == true ]]; then
+            test "$(bin/CipherGBA --version)" = "CipherGBA v0.4.0"
+          fi
+          mkdir build/package-check
+          tar -xzf dist/*.tar.gz -C build/package-check
+          build/package-check/*/CipherGBA --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CipherGBA-linux-x86_64
+          path: dist/
+          if-no-files-found: error
+  release:
+    if: github.event_name == 'push' && (startsWith(github.ref, 'refs/tags/v') || (github.ref == 'refs/heads/main' && contains(github.event.head_commit.message, '[prerelease v0.4.0]')))
+    needs: build
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: CipherGBA-linux-x86_64
+          path: dist
+      - name: Publish pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum -c SHA256SUMS.txt)
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag="$GITHUB_REF_NAME"
+            gh release create "$tag" dist/* --verify-tag --prerelease --title "CipherGBA $tag" --notes-file RELEASE_NOTES.md
+          else
+            tag=v0.4.0
+            # Refuse to reuse any existing tag; publish only the exact tested commit.
+            test -z "$(git ls-remote --tags origin "refs/tags/$tag")"
+            gh release create "$tag" dist/* --target "$GITHUB_SHA" --prerelease --title "CipherGBA $tag" --notes-file RELEASE_NOTES.md
+          fi
