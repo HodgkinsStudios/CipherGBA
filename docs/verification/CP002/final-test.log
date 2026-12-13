@@ -1,0 +1,35 @@
+CipherGBA v0.4.0
+PASS: Thumb LDRH phase, 8-clock HBlank polling, Timer0 latch
+PASS: SRAM/Flash64/Flash128/EEPROM512/EEPROM8K backup device protocols
+PASS: PPU HBlank @1006, 1232-clock lines, IRQ edge, 228-line frame
+PASS: battery, state, TAS and AVI writer regressions
+Generated /tmp/ciphergba-icon-mqlmmzzy/BrandArtwork.hpp 1704603 bytes
+PASS: one canonical CipherGBA art source, README, Linux 256px, embedded About/WM icons
+idle-light 960 640
+preferences-light 960 640
+preferences-dark 960 640
+audio-dark 960 640
+controller-dark 960 640
+preferences-return 960 640
+small-general 640 480
+small-audio 640 480
+small-controller 640 480
+small-shortcuts 640 480
+small-about 640 480
+small-cheat-menu 640 480
+small-cheats 640 480
+PASS: UI navigation, theme persistence, controller V7 unassignment, 640x480 panels, graceful close
+Created synthetic smoke ROM: /tmp/tmp.HxcdZ9cwTy/smoke.gba
+game 960 640
+paused 960 640
+cheats 960 640
+cheat-added 960 640
+CGCHEAT2
+1 "raw:02000000:01:8"
+
+fullscreen-aspect 960 640
+fullscreen-stretched 960 640
+windowed 960 640
+PASS: ROM, save/load state, screenshot, AVI, TAS, cheat entry, mode cycling and close
+CipherGBA-v0.4.0-linux-x86_64.tar.gz: OK
+CipherGBA v0.4.0

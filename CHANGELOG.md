@@ -1,15 +1,12 @@
 # Changelog
 
-A record of significant CipherGBA releases and maintenance updates. The [README](README.md) describes the current project; this document retains version history.
-
 ## v0.4.0 — release candidate (not published)
 
-- Redesigned the native Linux frontend around the CipherSMS-inspired nine-menu layout and dark palette.
-- Added five save-state slots, individual audio-channel controls, recording controls and output-directory reset.
-- Added recording-option locking and disabled Stop while idle; ESC cycles three display modes.
-- Removed non-Linux desktop builds and distribution packaging. Historical releases remain unchanged.
-- Prepared Linux x86_64 CI, release packaging and regression checks; the GBA emulation core remains unchanged.
-- Refreshed documentation and retained the canonical logo.
+- Replaced the previous nine-menu desktop with the CipherNES-inspired six-menu X11 frontend, system/light/dark themes, centralized preferences and branded startup screen.
+- Restyled controller, cheat, About and shortcut panels; added keyboard menu navigation, Ctrl+O, persistent appearance and per-binding unassignment.
+- Preserved five save-state slots, three display modes, channel controls, AVI, TAS, screenshots, cheats and existing file formats (V7 input map only when a gamepad binding is unassigned).
+- Consolidated all default runtime storage under `~/.local/share/HodgkinsStudios/CipherGBA/`, with non-destructive legacy import and `--data-directory` discovery.
+- Linux-only packaging, automated regressions and updated documentation. The independent GBA core is unchanged; CP003 reproduced 6,994/6,998 in both BIOS modes. Four HBlank cases remain unresolved.
 
 ## [v0.3.0](https://github.com/HodgkinsStudios/CipherGBA/releases/tag/v0.3.0) — 2026-11-16
 

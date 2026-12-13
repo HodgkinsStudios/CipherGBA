@@ -1,6 +1,7 @@
 // Created by Jacob Hodgkins.
 #include "pixelgba/Bindings.hpp"
 #include <fstream>
+#include <algorithm>
 #include <limits>
 #include <sstream>
 #include <system_error>
@@ -35,7 +36,8 @@ bool Bindings::save(const std::filesystem::path& path, std::string& error) const
         {
             std::ofstream output(temp, std::ios::trunc);
             if (!output) { error = "Unable to open input configuration for writing."; return false; }
-            output << "CipherGBA_INPUT_V6\n";
+            const bool unbound=std::any_of(pad.begin(),pad.end(),[](const auto& p){return p.index<0;});
+            output << (unbound?"CipherGBA_INPUT_V7\n":"CipherGBA_INPUT_V6\n");
             for (std::size_t i=0; i<KeyCount; ++i) {
                 const auto& p = pad[i];
                 output << keyNames()[i] << ' ' << keyboard[i] << ' '
@@ -59,7 +61,8 @@ bool Bindings::load(const std::filesystem::path& path, Bindings& result, std::st
     if (!(input >> magic)) {
         error = "Unrecognized input configuration version."; return false;
     }
-    const bool v5 = (magic == "CipherGBA_INPUT_V6" || magic == "CipherGBA_INPUT_V5");
+    const bool v7=magic=="CipherGBA_INPUT_V7";
+    const bool v5 = (v7 || magic == "CipherGBA_INPUT_V6" || magic == "CipherGBA_INPUT_V5");
     const bool v4 = (magic == "CipherGBA_INPUT_V4" || magic == "PixelGBA_INPUT_V4");
     const bool v3 = (magic == "CipherGBA_INPUT_V3" || magic == "PixelGBA_INPUT_V3");
     const bool v2 = (magic == "CipherGBA_INPUT_V2" || magic == "PixelGBA_INPUT_V2" || magic == "PixelGBA_INPUT_V1");
@@ -71,7 +74,7 @@ bool Bindings::load(const std::filesystem::path& path, Bindings& result, std::st
         std::string name; unsigned long long key; char type; int index, direction;
         if (!(input >> name >> key >> type >> index >> direction) ||
             name != keyNames()[i] || key > std::numeric_limits<std::uint32_t>::max() ||
-            (type != 'B' && type != 'X') || index < 0 ||
+            (type != 'B' && type != 'X') || index < (v7?-1:0) ||
             (type == 'B' && index > 31) || (type == 'X' && index > 15) ||
             (direction != -1 && direction != 1)) {
             error = "Input configuration is malformed or contains invalid mappings.";

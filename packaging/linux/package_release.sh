@@ -13,6 +13,7 @@ mkdir -p "$stage/$name/docs/licenses"
 install -m755 bin/CipherGBA "$stage/$name/"
 install -m755 bin/libCipherGBA_Core.so.1 "$stage/$name/libCipherGBA_Core.so.1"
 cp README.md CHANGELOG.md RELEASE_NOTES.md THIRD_PARTY_NOTICES.md "$stage/$name/"
+cp docs/USER_DATA.md "$stage/$name/docs/"
 cp docs/licenses/MPL-2.0.txt "$stage/$name/docs/licenses/"
 # Include corresponding MPL-covered source with the binary.
 mkdir -p "$stage/$name/source/CipherGBA_Frontend/src"

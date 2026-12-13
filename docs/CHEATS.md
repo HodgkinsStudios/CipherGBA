@@ -15,7 +15,7 @@ Unprefixed 12-digit codes default to CodeBreaker, unprefixed 16-digit codes defa
 
 **Multiline codes:** Put related code lines in one entry separated by semicolons, e.g. `CB:72000100 002A;32000120 0001`. This is required for conditionals, CodeBreaker encryption seed activation, fill/list parameters, and GameShark/Action Replay multi-code operations. You can paste multiple lines with **Ctrl+V**; newlines are converted into semicolons automatically.
 
-**How to use:** Load a ROM → Cheats → Configure GBA Cheat Codes → ADD → type or paste one code group → Enter → RETURN → Cheats → Enable Cheats. The menu checkbox enables or disables all cheats. Individual entries are toggled by clicking them; the cheat list supports the mouse wheel. Each ROM has a separate persisted cheat file in the local CipherGBA_Data/cheats directory (`CGCHEAT2` format). Existing raw-cheat files are imported on first load and migrated when saved.
+**How to use:** Load a ROM → Tools → GBA cheat codes → Configure cheat codes → Add → type or paste one code group → Enter → Return → Tools → GBA cheat codes → Enable cheats. The menu checkbox enables or disables all cheats. Individual entries are toggled by clicking their checkbox; the cheat list supports the mouse wheel. Each ROM has a separate persisted cheat file in the `~/.local/share/HodgkinsStudios/CipherGBA/cheats` directory (`CGCHEAT2` format). Existing raw-cheat files are imported on first load and migrated when saved.
 
 ## Supported operations
 

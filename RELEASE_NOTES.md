@@ -1,13 +1,14 @@
 # CipherGBA 0.4.0
 
-Linux-only desktop release featuring a redesigned CipherSMS-inspired interface. The existing GBA emulation core is unchanged.
+Linux-only release featuring a complete CipherNES-style desktop redesign and centralized per-user data storage. The GBA emulation core remains unchanged.
 
-- Nine-menu desktop layout, five save-state slots, individual audio-channel controls and recording options.
-- Three display modes with ESC cycling; recording controls respect active capture state.
-- Linux x86_64 package; Windows, macOS, Flatpak and AppImage builds are no longer maintained in this version.
+- Six menus, system/light/dark appearance, centralized preferences, keyboard navigation, redesigned controller and cheat panels, and branded startup screen.
+- Retains five save-state slots, three display modes, individual audio channels, screenshots, AVI recording and TAS playback.
+- All default runtime data is under `~/.local/share/HodgkinsStudios/CipherGBA/`. Existing executable-relative data is imported non-destructively once; see `docs/USER_DATA.md` for migration and rollback.
+- Linux x86-64 package; Windows, macOS, Flatpak and AppImage builds are no longer maintained.
 
 ## Installation
 
-Extract the Linux tarball, keep the executable and shared core library together, and launch `./CipherGBA`. On Ubuntu install the runtime dependencies with `sudo apt install libx11-6 libxext6 zlib1g libsdl2-2.0-0 libgtk-3-0`.
+Extract the Linux tarball, keep the executable and shared core library together, and launch `./CipherGBA`. On Ubuntu install runtime dependencies with `sudo apt install libx11-6 libxext6 zlib1g libsdl2-2.0-0 libgtk-3-0`. Cairo is optional. Use `./CipherGBA --data-directory` to locate user data.
 
-The historical accuracy baseline is 6,994/6,998 scored checks in each BIOS mode; four HBlank checks remain unresolved. This release does not claim a new complete accuracy run or full real-device acceptance. ROMs and BIOS images are not included.
+Both BIOS modes reproduced 6,994/6,998 numerical checks during CP003; four HBlank tests remain unresolved, with upstream reports of fragile expectations. This is not a game compatibility percentage or full physical-device acceptance. ROMs and BIOS images are not included.

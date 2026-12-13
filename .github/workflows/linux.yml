@@ -15,7 +15,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake zlib1g-dev libx11-dev python3 libsdl2-2.0-0 libgtk-3-0 xvfb xauth x11-utils ffmpeg
+          sudo apt-get install -y build-essential cmake zlib1g-dev libx11-dev python3 libsdl2-2.0-0 libgtk-3-0 xvfb xauth x11-utils ffmpeg python3-xlib python3-pil libxtst6
       - name: Configure portable Release
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCIPHERGBA_NATIVE_TUNING=OFF -DPIXELGBA_ENABLE_LTO=ON -DCIPHERGBA_BUILD_PERSISTENCE_SMOKE=ON
       - name: Build
@@ -24,6 +24,7 @@ jobs:
         run: |
           bin/CipherGBA --version
           bin/CipherGBA --help
+          python3 .github/scripts/data_paths_smoke.py bin/CipherGBA
           build/persistence-tools/CipherGBA_CpuPhaseSmoke
           build/persistence-tools/CipherGBA_PersistenceSmoke "$(mktemp -d)"
           python3 .github/scripts/verify_branding_assets.py
@@ -32,6 +33,12 @@ jobs:
           python3 .github/scripts/check_avi.py build/smoke.avi
           python3 .github/scripts/create_smoke_rom.py build/smoke.gba
           xvfb-run -a bash .github/scripts/gui_smoke.sh bin/CipherGBA build/smoke.gba
+          c++ -std=c++17 .github/scripts/x11_keys_smoke.cpp -lX11 -l:libXtst.so.6 -o build/x11-keys-smoke
+          xvfb-run -a -s '-screen 0 1280x800x24' python3 .github/scripts/runtime_paths_smoke.py bin/CipherGBA build/x11-keys-smoke
+          c++ -std=c++17 -I CipherGBA_Frontend/include .github/scripts/desktop_bindings_smoke.cpp CipherGBA_Frontend/src/Bindings.cpp -o build/desktop-bindings-smoke
+          build/desktop-bindings-smoke "$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1280x800x24' /usr/bin/python3 .github/scripts/desktop_interaction_smoke.py bin/CipherGBA "$(mktemp -d)"
+          xvfb-run -a -s '-screen 0 1280x800x24' /usr/bin/python3 .github/scripts/desktop_gameplay_smoke.py bin/CipherGBA "$(mktemp -d)"
       - name: Package and verify
         env:
           PUBLISH_040: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[prerelease v0.4.0]') }}

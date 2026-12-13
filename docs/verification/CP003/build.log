@@ -1,0 +1,9 @@
+[ 45%] Built target ciphergba_emulator_objects
+[ 54%] Built target CipherGBA_Core
+[ 54%] Built target CipherGBA_Core_Static
+[ 63%] Built target CipherGBA_PersistenceSmoke
+[ 86%] Built target CipherGBA_CpuPhaseSmoke
+[ 90%] Built target ciphergba_frontend_support
+[ 95%] Building CXX object CipherGBA_Frontend/CMakeFiles/CipherGBA.dir/src/AppX11.cpp.o
+[100%] Linking CXX executable /tmp/cgba3/CipherGBA-main/bin/CipherGBA
+[100%] Built target CipherGBA

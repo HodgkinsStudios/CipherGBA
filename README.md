@@ -21,7 +21,7 @@
 
 ## At a glance
 
-CipherGBA is an independent Game Boy Advance emulator developed by HodgkinsStudios. It combines a separately buildable C++17 hardware emulation core with a native Linux X11 frontend styled after CipherSMS. Development emphasizes deterministic hardware behavior, reproducible diagnostics and a consistent desktop experience.
+CipherGBA is an independent Game Boy Advance emulator developed by HodgkinsStudios. It combines a separately buildable C++17 hardware emulation core with a native Linux X11 frontend styled after CipherNES. Development emphasizes deterministic hardware behavior, reproducible diagnostics and a consistent desktop experience.
 
 | Integrated HLE BIOS | Original GBA BIOS | Recorded numerical suite score |
 | :---: | :---: | :---: |
@@ -30,14 +30,14 @@ CipherGBA is an independent Game Boy Advance emulator developed by HodgkinsStudi
 
 The only four reported failures in this numerical suite are confined to a timing-sensitive HBlank test group with documented upstream reliability problems on physical hardware. They remain unresolved in the raw results; no confirmed correction or adjusted score is claimed.
 
-**Current source version:** v0.4.0 · Linux-only desktop release candidate. See [GitHub Releases](https://github.com/HodgkinsStudios/CipherGBA/releases) for available published builds and [Actions](https://github.com/HodgkinsStudios/CipherGBA/actions) for build status. The historical accuracy baseline was not rerun for this frontend-focused update; the core source is unchanged.
+**Current source version:** v0.4.0 · Linux-only desktop release candidate. See [GitHub Releases](https://github.com/HodgkinsStudios/CipherGBA/releases) for available published builds and [Actions](https://github.com/HodgkinsStudios/CipherGBA/actions) for build status. The numerical suite was rerun locally after the frontend redesign and storage migration on December 12, 2026; both BIOS modes again achieved 6,994 / 6,998. The core source is unchanged.
 
 ## Install and play
 
 <p align="center">
   <img src="docs/images/main_window.png" width="640" alt="CipherGBA Linux desktop interface" />
 </p>
-<p align="center"><em>CipherSMS-inspired native X11 frontend in v0.4.0.</em></p>
+<p align="center"><em>CipherNES-inspired native X11 frontend — local UI redesign.</em></p>
 
 Browse [available releases](https://github.com/HodgkinsStudios/CipherGBA/releases) or build the current source locally. For the v0.4.0 Linux x86-64 tarball, once published, extract the package, keep the shared core library beside the executable, and run:
 
@@ -51,7 +51,7 @@ On Ubuntu 22.04, install the runtime dependencies if needed:
 sudo apt install libx11-6 libxext6 zlib1g libsdl2-2.0-0 libgtk-3-0
 ```
 
-Ubuntu 24.04 may use `libgtk-3-0t64` instead of `libgtk-3-0`. Open a legally obtained game with **File → Load ROM**. The integrated HLE BIOS allows operation without an external firmware file; an original 16 KiB GBA BIOS can optionally be loaded through the File menu. No commercial game ROMs or BIOS images are bundled.
+Ubuntu 24.04 may use `libgtk-3-0t64` instead of `libgtk-3-0`. Open a legally obtained game with **File → Open ROM**. The integrated HLE BIOS allows operation without an external firmware file; an original 16 KiB GBA BIOS can optionally be loaded through the File menu. No commercial game ROMs or BIOS images are bundled.
 
 ### Build from source
 
@@ -82,14 +82,15 @@ The clone requires repository access. Use `CIPHERGBA_NATIVE_TUNING=OFF ./build.s
 | GBA cartridge images and supported ZIP archives | TAS input recording and playback |
 | Integrated BIOS HLE and optional original BIOS | Supported RAW, CodeBreaker, GameShark and Action Replay cheats |
 
-The nine-menu interface groups File, Input, Configure, System, Record, Audio, TAS, Cheats and Help. Controller configuration pauses gameplay. Recording options are locked during active capture.
+The six-menu interface groups File, Emulation, View, Settings, Tools and Help, with system/light/dark appearance, centralized preferences and keyboard menu navigation. Controller configuration pauses gameplay. Recording options are locked during active capture.
 
-[Frontend guide](docs/FRONTEND.md) · [Cheat code reference](docs/CHEATS.md)
+[Frontend guide](docs/FRONTEND.md) · [Cheat code reference](docs/CHEATS.md) · [UI redesign verification](docs/CP002_REPORT.md)
 
-## Release highlights — v0.4.0
+## v0.4.0 highlights
 
-- Redesigned desktop interface following the CipherSMS menu layout and dark blue visual style.
+- Redesigned desktop interface following CipherNES, with persistent appearance, a branded idle screen, seven preference categories, compact layout and per-binding unassignment.
 - Five save-state slots, improved recording controls and configurable recording output directory.
+- Per-user runtime data under `~/.local/share/HodgkinsStudios/CipherGBA/`, with safe legacy data import.
 - Three display modes with Escape cycling and individual GBA audio-channel toggles.
 - Linux x86-64 distribution, with Windows, macOS, Flatpak and AppImage packaging retired from the active source.
 - Portable Release builds with LTO, automated regression checks and SHA-256 package verification.
@@ -144,14 +145,19 @@ CipherGBA retains the unmodified **6,994/6,998 (99.9428%)** result, with no fail
 
 | Desktop action | Default |
 | :--- | :--- |
+| Open ROM / keyboard menu navigation | Ctrl+O / Ctrl+F1 |
 | Display mode cycle | Esc |
 | Toggle fullscreen | F11 |
 | Save / load / next state slot | F5 / F8 / F6 |
 | Pause | F7 |
 | Screenshot | F9 |
-| Configure keyboard or gamepad | Configure → Controller Input |
+| Configure keyboard or gamepad | Settings → Controller configuration |
 
 See the [frontend guide](docs/FRONTEND.md) for recording, TAS, input and display options.
+
+### User data
+
+All runtime-generated data defaults to `~/.local/share/HodgkinsStudios/CipherGBA/` (BIOS, battery saves, states, controller and appearance settings, cheats, TAS, screenshots and recordings). The application creates the directories automatically; `./CipherGBA --data-directory` prints the exact path. Existing `CipherGBA_Data` beside the executable is imported once, without deleting originals or overwriting newer files. Explicitly chosen recording folders remain supported. See [data layout and migration](docs/USER_DATA.md) before upgrading.
 
 ## Known limitations
 

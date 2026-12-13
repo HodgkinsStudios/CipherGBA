@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
-SDL_AUDIODRIVER=dummy "$1" --rom "$2" &
+home=$(mktemp -d)
+HOME="$home" SDL_AUDIODRIVER=dummy "$1" --rom "$2" &
 pid=$!
-trap 'kill -KILL "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
+trap 'kill -KILL "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true; rm -rf "$home"' EXIT
 for i in {1..20}; do
   kill -0 "$pid"
   if xwininfo -root -tree | grep -F 'CipherGBA' > /dev/null; then

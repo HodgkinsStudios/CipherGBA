@@ -1,0 +1,62 @@
+-- The C compiler identification is GNU 14.2.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found ZLIB: /usr/lib/x86_64-linux-gnu/libz.so (found version "1.3.1")
+-- CipherGBA frontend: X11
+-- Found Python3: /opt/pyvenv/bin/python3 (found version "3.13.5") found components: Interpreter
+Generated /tmp/cgba-lto/CipherGBA_Frontend/BrandArtwork.hpp 1704603 bytes
+-- Found X11: /usr/include
+-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so
+-- Looking for XOpenDisplay in /usr/lib/x86_64-linux-gnu/libX11.so - found
+-- Looking for gethostbyname
+-- Looking for gethostbyname - found
+-- Looking for connect
+-- Looking for connect - found
+-- Looking for remove
+-- Looking for remove - found
+-- Looking for shmat
+-- Looking for shmat - found
+-- Looking for IceConnectionNumber in ICE
+-- Looking for IceConnectionNumber in ICE - found
+-- Configuring done (11.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/cgba-lto
+[  9%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/Cartridge.cpp.o
+[  9%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/Cpu.cpp.o
+[ 13%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/Bios.cpp.o
+[ 18%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/Subsystems.cpp.o
+[ 22%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/Ppu.cpp.o
+[ 27%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/Core.cpp.o
+[ 31%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/HleHostAdapter.cpp.o
+[ 36%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/HleBios.cpp.o
+[ 40%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/StateFiles.cpp.o
+[ 45%] Building CXX object CipherGBA_Core/CMakeFiles/ciphergba_emulator_objects.dir/src/ciphergba_core.cpp.o
+[ 45%] Built target ciphergba_emulator_objects
+[ 54%] Linking CXX static library /mnt/data/cgba_cp002/CipherGBA-main/bin/libCipherGBA_Core.a
+[ 54%] Linking CXX shared library /mnt/data/cgba_cp002/CipherGBA-main/bin/libCipherGBA_Core.so
+[ 54%] Built target CipherGBA_Core_Static
+[ 59%] Building CXX object CMakeFiles/CipherGBA_PersistenceSmoke.dir/.github/scripts/core_persistence_smoke.cpp.o
+[ 63%] Building CXX object CMakeFiles/CipherGBA_CpuPhaseSmoke.dir/.github/scripts/cpu_io_phase_smoke.cpp.o
+[ 68%] Linking CXX executable persistence-tools/CipherGBA_CpuPhaseSmoke
+[ 72%] Linking CXX executable persistence-tools/CipherGBA_PersistenceSmoke
+[ 72%] Built target CipherGBA_Core
+[ 77%] Building CXX object CipherGBA_Frontend/CMakeFiles/ciphergba_frontend_support.dir/src/Paths.cpp.o
+[ 81%] Building CXX object CipherGBA_Frontend/CMakeFiles/ciphergba_frontend_support.dir/src/Bindings.cpp.o
+[ 86%] Building CXX object CipherGBA_Frontend/CMakeFiles/ciphergba_frontend_support.dir/src/CheatCodes.cpp.o
+[ 86%] Built target CipherGBA_PersistenceSmoke
+[ 86%] Built target CipherGBA_CpuPhaseSmoke
+[ 90%] Linking CXX static library libciphergba_frontend_support.a
+[ 90%] Built target ciphergba_frontend_support
+[ 95%] Building CXX object CipherGBA_Frontend/CMakeFiles/CipherGBA.dir/src/AppX11.cpp.o
+[100%] Linking CXX executable /mnt/data/cgba_cp002/CipherGBA-main/bin/CipherGBA
+[100%] Built target CipherGBA
+CipherGBA-v0.4.0-linux-x86_64.tar.gz: OK

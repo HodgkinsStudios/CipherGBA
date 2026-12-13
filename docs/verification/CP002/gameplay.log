@@ -1,0 +1,11 @@
+game 960 640
+paused 960 640
+cheats 960 640
+cheat-added 960 640
+CGCHEAT2
+1 "raw:02000000:01:8"
+
+fullscreen-aspect 960 640
+fullscreen-stretched 960 640
+windowed 960 640
+PASS: ROM, save/load state, screenshot, AVI, TAS, cheat entry, mode cycling and close

@@ -1,0 +1,3 @@
+PASS: SRAM/Flash64/Flash128/EEPROM512/EEPROM8K backup device protocols
+PASS: PPU HBlank @1006, 1232-clock lines, IRQ edge, 228-line frame
+PASS: battery, state, TAS and AVI writer regressions

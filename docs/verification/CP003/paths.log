@@ -1,0 +1,1 @@
+PASS: exact HOME root, no CLI writes, eight directories, legacy copy, conflicts, symlink skip, one-time import and blocked-root failure

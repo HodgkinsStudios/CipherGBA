@@ -1,0 +1,419 @@
+{
+  "suite_sha256": "8cf68cd31c5468a70aca8a1c5b63dc372fe755c40b446cf6aa6d0fc6e3a1f035",
+  "bios_sha256": "fd2547724b505f487e6dcb29ec2ecff3af35a841a77ab2e85fd87350abd36570",
+  "categories": {
+    "HLE": {
+      "passed": 6994,
+      "total": 6998,
+      "checks": [
+        {
+          "category": "Memory",
+          "index": 0,
+          "passed": 1552,
+          "total": 1552,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Memory tests         1552/1552",
+            "",
+            ">ROM load",
+            " ROM store",
+            " ROM out-of-bounds load"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "IO_Read",
+          "index": 1,
+          "passed": 130,
+          "total": 130,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "I/O read tests        130/130",
+            "",
+            ">BG0CNT",
+            " BG1CNT",
+            " BG2CNT"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Timing",
+          "index": 2,
+          "passed": 2020,
+          "total": 2020,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Timing tests         2020/2020",
+            "",
+            ">Calibration",
+            " nop",
+            " nop / nop"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Timer_CountUp",
+          "index": 3,
+          "passed": 936,
+          "total": 936,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Timer count-up tests  936/936",
+            "",
+            ">0b, 0x0001",
+            " 0b, 0x0005",
+            " 0b, 0x000C"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Timer_IRQ",
+          "index": 4,
+          "passed": 90,
+          "total": 90,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Timer IRQ tests        90/90",
+            "",
+            ">FFFF",
+            " FFFE",
+            " FFFD"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Shifter",
+          "index": 5,
+          "passed": 140,
+          "total": 140,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Shifter tests         140/140",
+            "",
+            ">#0",
+            " #FF",
+            " #FF000000"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Carry",
+          "index": 6,
+          "passed": 93,
+          "total": 93,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Carry tests            93/93",
+            "",
+            ">0, 0 (.)",
+            " 0, 0 (C)",
+            " 0, 0x7FFFFFFF (.)"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Multiply_Long",
+          "index": 7,
+          "passed": 72,
+          "total": 72,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Multiply long tests    72/72",
+            "",
+            ">  0 *   0",
+            "   1 *   0",
+            "  -1 *   0"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "BIOS_Math",
+          "index": 8,
+          "passed": 615,
+          "total": 615,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "BIOS math tests       615/615",
+            "",
+            ">ArcTan 00000000",
+            " ArcTan 00000001",
+            " ArcTan 00003FFF"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "DMA",
+          "index": 9,
+          "passed": 1244,
+          "total": 1244,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "DMA tests            1244/1244",
+            "",
+            ">0 Imm H =IWRAM/=IWRAM",
+            " 1 Imm H =IWRAM/=IWRAM",
+            " 2 Imm H =IWRAM/=IWRAM"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "SIO_RW",
+          "index": 10,
+          "passed": 90,
+          "total": 90,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "SIO register R/W test  90/90",
+            "",
+            ">M: SIOMULTI0",
+            " M: SIOMULTI1",
+            " M: SIOMULTI2"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "SIO_Timing",
+          "index": 11,
+          "passed": 4,
+          "total": 4,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "SIO timing tests        4/4",
+            "",
+            ">Multi/9.6k",
+            " Multi/38.4k",
+            " Multi/57.6k"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Misc_Edge",
+          "index": 12,
+          "passed": 8,
+          "total": 12,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Misc. edge case tests   8/12",
+            "",
+            ">DMA Prefetch",
+            " H-blank bit start",
+            " DMA count latching"
+          ],
+          "raw_failure_lines": [
+            "Hblank: Got 0x000004D0 vs 0x000004D3: FAIL",
+            "Flip 1: Got 0x00000087 vs 0x00000080: FAIL",
+            "Flip 2: Got 0x000003EC vs 0x000003ED: FAIL",
+            "Flip 3: Got 0x000000E5 vs 0x000000E3: FAIL"
+          ]
+        }
+      ]
+    },
+    "BIOS": {
+      "passed": 6994,
+      "total": 6998,
+      "checks": [
+        {
+          "category": "Memory",
+          "index": 0,
+          "passed": 1552,
+          "total": 1552,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Memory tests         1552/1552",
+            "",
+            ">ROM load",
+            " ROM store",
+            " ROM out-of-bounds load"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "IO_Read",
+          "index": 1,
+          "passed": 130,
+          "total": 130,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "I/O read tests        130/130",
+            "",
+            ">BG0CNT",
+            " BG1CNT",
+            " BG2CNT"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Timing",
+          "index": 2,
+          "passed": 2020,
+          "total": 2020,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Timing tests         2020/2020",
+            "",
+            ">Calibration",
+            " nop",
+            " nop / nop"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Timer_CountUp",
+          "index": 3,
+          "passed": 936,
+          "total": 936,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Timer count-up tests  936/936",
+            "",
+            ">0b, 0x0001",
+            " 0b, 0x0005",
+            " 0b, 0x000C"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Timer_IRQ",
+          "index": 4,
+          "passed": 90,
+          "total": 90,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Timer IRQ tests        90/90",
+            "",
+            ">FFFF",
+            " FFFE",
+            " FFFD"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Shifter",
+          "index": 5,
+          "passed": 140,
+          "total": 140,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Shifter tests         140/140",
+            "",
+            ">#0",
+            " #FF",
+            " #FF000000"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Carry",
+          "index": 6,
+          "passed": 93,
+          "total": 93,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Carry tests            93/93",
+            "",
+            ">0, 0 (.)",
+            " 0, 0 (C)",
+            " 0, 0x7FFFFFFF (.)"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Multiply_Long",
+          "index": 7,
+          "passed": 72,
+          "total": 72,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Multiply long tests    72/72",
+            "",
+            ">  0 *   0",
+            "   1 *   0",
+            "  -1 *   0"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "BIOS_Math",
+          "index": 8,
+          "passed": 615,
+          "total": 615,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "BIOS math tests       615/615",
+            "",
+            ">ArcTan 00000000",
+            " ArcTan 00000001",
+            " ArcTan 00003FFF"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "DMA",
+          "index": 9,
+          "passed": 1244,
+          "total": 1244,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "DMA tests            1244/1244",
+            "",
+            ">0 Imm H =IWRAM/=IWRAM",
+            " 1 Imm H =IWRAM/=IWRAM",
+            " 2 Imm H =IWRAM/=IWRAM"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "SIO_RW",
+          "index": 10,
+          "passed": 90,
+          "total": 90,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "SIO register R/W test  90/90",
+            "",
+            ">M: SIOMULTI0",
+            " M: SIOMULTI1",
+            " M: SIOMULTI2"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "SIO_Timing",
+          "index": 11,
+          "passed": 4,
+          "total": 4,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "SIO timing tests        4/4",
+            "",
+            ">Multi/9.6k",
+            " Multi/38.4k",
+            " Multi/57.6k"
+          ],
+          "raw_failure_lines": []
+        },
+        {
+          "category": "Misc_Edge",
+          "index": 12,
+          "passed": 8,
+          "total": 12,
+          "screen_header": [
+            "  Game Boy Advance Test Suite",
+            "Misc. edge case tests   8/12",
+            "",
+            ">DMA Prefetch",
+            " H-blank bit start",
+            " DMA count latching"
+          ],
+          "raw_failure_lines": [
+            "Hblank: Got 0x000004D0 vs 0x000004D3: FAIL",
+            "Flip 1: Got 0x00000087 vs 0x00000080: FAIL",
+            "Flip 2: Got 0x000003EC vs 0x000003ED: FAIL",
+            "Flip 3: Got 0x000000E5 vs 0x000000E3: FAIL"
+          ]
+        }
+      ]
+    }
+  },
+  "note": "Video category is not numerically scored"
+}

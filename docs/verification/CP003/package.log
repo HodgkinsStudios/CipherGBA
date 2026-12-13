@@ -1,0 +1,35 @@
+CipherGBA v0.4.0
+CipherGBA v0.4.0 - GBA emulator for Linux
+Usage: CipherGBA [--rom PATH] [--bios PATH] [--help] [--version] [--data-directory]
+Without --bios, the integrated HLE BIOS is used unless a saved BIOS is installed.
+PASS: exact HOME root, no CLI writes, eight directories, legacy copy, conflicts, symlink skip, one-time import and blocked-root failure
+CipherGBA-v0.4.0-linux-x86_64.tar.gz: OK
+CipherGBA v0.4.0
+	linux-vdso.so.1 (0x00007f148a095000)
+	libX11.so.6 => /lib/x86_64-linux-gnu/libX11.so.6 (0x00007f1489eb6000)
+	libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1 (0x00007f1489e96000)
+	libCipherGBA_Core.so.1 => /tmp/cgba3/package-check/CipherGBA-v0.4.0-linux-x86_64/libCipherGBA_Core.so.1 (0x00007f1489e39000)
+	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f1489bd3000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f1489ba4000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f14899b0000)
+	libxcb.so.1 => /lib/x86_64-linux-gnu/libxcb.so.1 (0x00007f1489985000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f1489895000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f148a097000)
+	libXau.so.6 => /lib/x86_64-linux-gnu/libXau.so.6 (0x00007f1489890000)
+	libXdmcp.so.6 => /lib/x86_64-linux-gnu/libXdmcp.so.6 (0x00007f1489886000)
+PASS: exact HOME root, no CLI writes, eight directories, legacy copy, conflicts, symlink skip, one-time import and blocked-root failure
+CipherGBA-v0.4.0-linux-x86_64/
+CipherGBA-v0.4.0-linux-x86_64/source/
+CipherGBA-v0.4.0-linux-x86_64/source/CipherGBA_Frontend/
+CipherGBA-v0.4.0-linux-x86_64/source/CipherGBA_Frontend/src/
+CipherGBA-v0.4.0-linux-x86_64/source/CipherGBA_Frontend/src/CheatSeedTables.hpp
+CipherGBA-v0.4.0-linux-x86_64/RELEASE_NOTES.md
+CipherGBA-v0.4.0-linux-x86_64/libCipherGBA_Core.so.1
+CipherGBA-v0.4.0-linux-x86_64/CipherGBA
+CipherGBA-v0.4.0-linux-x86_64/README.md
+CipherGBA-v0.4.0-linux-x86_64/THIRD_PARTY_NOTICES.md
+CipherGBA-v0.4.0-linux-x86_64/CHANGELOG.md
+CipherGBA-v0.4.0-linux-x86_64/docs/
+CipherGBA-v0.4.0-linux-x86_64/docs/USER_DATA.md
+CipherGBA-v0.4.0-linux-x86_64/docs/licenses/
+CipherGBA-v0.4.0-linux-x86_64/docs/licenses/MPL-2.0.txt

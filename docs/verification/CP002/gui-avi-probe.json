@@ -1,0 +1,24 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "codec_name": "mjpeg",
+            "codec_type": "video",
+            "width": 240,
+            "height": 160,
+            "nb_frames": "52"
+        },
+        {
+            "codec_name": "pcm_s16le",
+            "codec_type": "audio",
+            "sample_rate": "32768",
+            "channels": 2,
+            "nb_frames": "29077"
+        }
+    ]
+}

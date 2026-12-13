@@ -42,3 +42,7 @@ screenshots/
 
 # Generated release packages
 /dist/
+*.cgs
+*.cgtas
+*.original-8k.bak
+.cgba-import-*

@@ -1,0 +1,30 @@
+HLE Memory 1552/1552 elapsed 1.3
+HLE IO_Read 130/130 elapsed 2.9
+HLE Timing 2020/2020 elapsed 4.3
+HLE Timer_CountUp 936/936 elapsed 6.3
+HLE Timer_IRQ 90/90 elapsed 7.9
+HLE Shifter 140/140 elapsed 10.0
+HLE Carry 93/93 elapsed 11.9
+HLE Multiply_Long 72/72 elapsed 13.8
+HLE BIOS_Math 615/615 elapsed 16.2
+HLE DMA 1244/1244 elapsed 18.4
+HLE SIO_RW 90/90 elapsed 20.5
+HLE SIO_Timing 4/4 elapsed 22.4
+HLE Misc_Edge 8/12 elapsed 24.1
+HLE 6994 / 6998 FAIL 4
+BIOS Memory 1552/1552 elapsed 26.4
+BIOS IO_Read 130/130 elapsed 28.8
+BIOS Timing 2020/2020 elapsed 31.0
+BIOS Timer_CountUp 936/936 elapsed 34.0
+BIOS Timer_IRQ 90/90 elapsed 36.3
+BIOS Shifter 140/140 elapsed 39.1
+BIOS Carry 93/93 elapsed 42.9
+BIOS Multiply_Long 72/72 elapsed 46.6
+BIOS BIOS_Math 615/615 elapsed 49.8
+BIOS DMA 1244/1244 elapsed 53.0
+BIOS SIO_RW 90/90 elapsed 55.9
+BIOS SIO_Timing 4/4 elapsed 59.0
+BIOS Misc_Edge 8/12 elapsed 61.6
+BIOS 6994 / 6998 FAIL 4
+Full numeric run means 13 scored categories; Video is visual-only.
+WARNING: miscellaneous SRAM error logs reverse actual/expected fields.

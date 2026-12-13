@@ -1,0 +1,9 @@
+saves ['PT03.sav']
+states ['EEBD0543_hle_slot2.cgs', 'EEBD0543_hle_slot1.cgs']
+screenshots ['EEBD0543_frame1.png']
+recordings ['EEBD0543_1797125253.avi']
+tas ['EEBD0543.cgtas']
+cheats ['EEBD0543.txt']
+config ['desktop.conf']
+config ['input.map']
+PASS: actual battery save, two states, PNG, AVI, TAS, cheat, theme, input and BIOS import in requested root; no install/CWD files

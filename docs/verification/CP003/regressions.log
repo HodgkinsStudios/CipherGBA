@@ -1,0 +1,31 @@
+PASS: Thumb LDRH phase, 8-clock HBlank polling, Timer0 latch
+PASS: SRAM/Flash64/Flash128/EEPROM512/EEPROM8K backup device protocols
+PASS: PPU HBlank @1006, 1232-clock lines, IRQ edge, 228-line frame
+PASS: battery, state, TAS and AVI writer regressions
+Generated /tmp/ciphergba-icon-0r7cfeov/BrandArtwork.hpp 1704603 bytes
+PASS: one canonical CipherGBA art source, README, Linux 256px, embedded About/WM icons
+PASS: V1-V6 import, V6 default round-trip, V7 unassignment, malformed-file rejection and default restore
+AVI validation passed: 10 rawvideo frames, 32768Hz stereo PCM
+CipherGBA_Core/CMakeLists.txt: OK
+CipherGBA_Core/include/ciphergba_core.h: OK
+CipherGBA_Core/include/pixelgba/AtomicReplace.hpp: OK
+CipherGBA_Core/include/pixelgba/Bios.hpp: OK
+CipherGBA_Core/include/pixelgba/Cartridge.hpp: OK
+CipherGBA_Core/include/pixelgba/Core.hpp: OK
+CipherGBA_Core/include/pixelgba/GamePakBusArbiter.hpp: OK
+CipherGBA_Core/include/pixelgba/GamePakCycleTimeline.hpp: OK
+CipherGBA_Core/include/pixelgba/GamePakPrefetch.hpp: OK
+CipherGBA_Core/include/pixelgba/GamePakRefillLedger.hpp: OK
+CipherGBA_Core/include/pixelgba/HleInternal.hpp: OK
+CipherGBA_Core/include/pixelgba/StateFiles.hpp: OK
+CipherGBA_Core/include/pixelgba/Subsystems.hpp: OK
+CipherGBA_Core/src/Bios.cpp: OK
+CipherGBA_Core/src/Cartridge.cpp: OK
+CipherGBA_Core/src/Core.cpp: OK
+CipherGBA_Core/src/Cpu.cpp: OK
+CipherGBA_Core/src/HleBios.cpp: OK
+CipherGBA_Core/src/HleHostAdapter.cpp: OK
+CipherGBA_Core/src/Ppu.cpp: OK
+CipherGBA_Core/src/StateFiles.cpp: OK
+CipherGBA_Core/src/Subsystems.cpp: OK
+CipherGBA_Core/src/ciphergba_core.cpp: OK

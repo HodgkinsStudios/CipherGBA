@@ -22,7 +22,7 @@ def main():
     readme=(ROOT/'README.md').read_text(encoding='utf-8')
     check('assets/branding/ciphergba_icon.png' in readme,'README does not use canonical artwork')
     x11=(ROOT/'CipherGBA_Frontend/src/AppX11.cpp').read_text(encoding='utf-8')
-    for section in ('File','Input','Configure','System','Record','Audio','TAS','Cheats','Help'):
+    for section in ('File','Emulation','View','Settings','Tools','Help'):
         check('{"'+section+'"' in x11, 'Menu missing: '+section)
     check('kAboutArtwork' in x11,'About artwork missing')
     check('fastForward_' not in x11,'Fast-forward must remain absent')

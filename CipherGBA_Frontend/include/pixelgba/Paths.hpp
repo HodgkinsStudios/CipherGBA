@@ -8,5 +8,6 @@ struct Paths {
     std::filesystem::path biosFile;
     std::filesystem::path inputConfig;
     static Paths discover();
+    void initialize() const;
 };
 }

@@ -1,0 +1,14 @@
+idle-light 960 640
+preferences-light 960 640
+preferences-dark 960 640
+audio-dark 960 640
+controller-dark 960 640
+preferences-return 960 640
+small-general 640 480
+small-audio 640 480
+small-controller 640 480
+small-shortcuts 640 480
+small-about 640 480
+small-cheat-menu 640 480
+small-cheats 640 480
+PASS: UI navigation, theme persistence, controller V7 unassignment, 640x480 panels, graceful close

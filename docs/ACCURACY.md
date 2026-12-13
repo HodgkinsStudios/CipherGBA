@@ -20,6 +20,10 @@ The GBA suite has 13 numerically scored categories; an additional Video category
 
 These four checks remain **unresolved failures**. The same mismatch in both BIOS modes indicates a shared behavior, but does not determine whether timing in the emulator or assumptions in the suite are at fault. Upstream discussion documents HBlank test fragility on hardware: [suite issue #19](https://github.com/mgba-emu/suite/issues/19), [issue #24](https://github.com/mgba-emu/suite/issues/24), and [issue #27](https://github.com/mgba-emu/suite/issues/27). Those reports do not validate CipherGBA's results or establish that any of the four are false positives. Do not claim 100% accuracy.
 
+## December 12, 2026 frontend regression
+
+CP002 and CP003 reran all 13 scored categories in each BIOS mode using the unchanged core. Both checkpoints reproduced 6,994/6,998 with the same four HBlank failures. See [latest numerical evidence](verification/CP003/suite-summary.json) and [release validation](RELEASE_0.4_VALIDATION.md).
+
 ## Test provenance and procedure
 
 The supplied accuracy ROM tested in the recorded run had SHA-256:
