@@ -2,7 +2,7 @@
   <img src="assets/branding/ciphergba_icon.png" width="144" alt="CipherGBA logo" />
 </p>
 <h1 align="center">CipherGBA</h1>
-<p align="center"><strong>Game Boy Advance emulation for Linux</strong><br />Independent C++17 core · Native X11 desktop frontend · Reproducible hardware testing</p>
+<p align="center"><strong>Game Boy Advance emulation for Linux</strong><br />C++17 / X11</p>
 <p align="center">
   <a href="https://github.com/HodgkinsStudios/CipherGBA/releases"><img alt="Source version v0.4.0" src="https://img.shields.io/badge/version-v0.4.0-2563eb?style=flat-square" /></a>
   <img alt="Linux x86-64" src="https://img.shields.io/badge/platform-Linux%20x86--64-475569?style=flat-square" />
@@ -14,63 +14,54 @@
   <a href="https://github.com/HodgkinsStudios/CipherGBA/releases/tag/v0.4.0"><strong>Download</strong></a> ·
   <a href="docs/FRONTEND.md">User guide</a> ·
   <a href="#build-from-source">Build from source</a> ·
-  <a href="#documentation">Documentation</a> ·
+  <a href="docs/README.md">Documentation</a> ·
   <a href="CHANGELOG.md">Release notes</a> ·
   <a href="#hardware-accuracy">Hardware accuracy</a>
 </p>
 
 ## Overview
 
-CipherGBA is an independent Game Boy Advance emulator for Linux, developed by HodgkinsStudios, with a separately buildable C++17 hardware core and a native X11 desktop interface. It emphasizes deterministic hardware behavior, reproducible diagnostics and a consistent desktop experience across the Cipher emulator family.
+CipherGBA is a Game Boy Advance emulator for Linux written in C++17 with a native X11 desktop frontend and a separately buildable emulation core.
 
-| Integrated HLE BIOS | Original GBA BIOS | Numerical suite pass rate |
+| Integrated HLE BIOS | Original GBA BIOS | Diagnostic pass rate |
 | :---: | :---: | :---: |
 | **6,994 / 6,998** | **6,994 / 6,998** | **99.9428%** |
 
-All four unresolved assertions belong to one HBlank timing group with documented upstream reliability concerns. The numerical pass rate describes the recorded diagnostic suite, not universal hardware accuracy.
+**Source version:** v0.4.0.
 
-## What's new in 0.4.0
+**Platform support:** Linux (x86-64, X11 or XWayland).
 
-- Redesigned the Linux desktop interface to follow CipherNES, with six compact menus, Light/Dark/System appearance, centralized preferences and a branded idle screen.
-- Updated controller configuration, cheat management and keyboard menu navigation, including per-binding unassignment and persistent appearance settings.
-- Consolidated default runtime storage under a per-user data directory, with non-destructive legacy data import.
-- Retained five save-state slots, three display modes, individual audio-channel controls, screenshots, AVI recording and TAS tools.
-- Focused active distribution on Linux x86-64, with portable Release builds and SHA-256 package verification.
-- Preserved the existing GBA core; December 12, 2026 regression runs reproduced 6,994/6,998 checks in both BIOS modes.
+## Release highlights — v0.4.0
 
-[Release notes](RELEASE_NOTES.md) · [Full changelog](CHANGELOG.md) · [Release validation](docs/RELEASE_0.4_VALIDATION.md)
+- Updated desktop interface with centralized preferences and Light, Dark and System themes.
+- Improved controller configuration, cheat management and keyboard navigation.
+- Consolidated user data storage with non-destructive migration.
+- Reproduced the existing diagnostic scores in both BIOS modes without changing the emulation core.
+
+[Release notes](RELEASE_NOTES.md) · [Changelog](CHANGELOG.md) · [Release validation](docs/RELEASE_0.4_VALIDATION.md)
 
 ## Desktop experience
 
-Six compact menus, Light/Dark/System appearance, unified preferences, keyboard and gamepad configuration, save states, screenshots, AVI capture, TAS recording and playback, and an integrated cheat manager.
-
-[Controller configuration](docs/images/desktop_controller_dark.png) · [Preferences](docs/images/desktop_preferences_dark.png) · [Cheat manager](docs/images/desktop_cheats.png)
+The native desktop supports configurable keyboard and gamepad controls, fullscreen modes, save states, screenshots, AVI capture, TAS recording and cheat management. See the [user guide](docs/FRONTEND.md) for configuration and controls.
 
 ## Hardware accuracy
 
-| Diagnostic configuration | PASS | FAIL | Total | Pass rate |
+| Diagnostic configuration | Pass | Fail | Total | Pass rate |
 |---|---:|---:|---:|---:|
 | Integrated HLE BIOS | 6,994 | 4 | 6,998 | 99.9428% |
 | Original GBA BIOS | 6,994 | 4 | 6,998 | 99.9428% |
 
-The recorded GBA suite contains 13 numerically scored categories and an additional visual-only Video category, excluded from the numerical total. Both BIOS configurations produced identical results in the December 12, 2026 frontend regression tests.
+These results are from the recorded GBA diagnostic suite, which contains 13 numerically scored categories and a separate visual-only Video category. Both BIOS modes reproduced identical scores on December 12, 2026.
 
-### Remaining HBlank assertions
+The four unresolved assertions belong to the same HBlank timing group. Upstream reports describe fragile expectations on physical hardware, but the cause of these specific mismatches has not been established. All four remain counted as failures.
 
-All four reported failures occur in the same Miscellaneous Edge Cases HBlank group. Every other numerically scored check passed in the recorded runs.
+The [accuracy documentation](docs/ACCURACY.md) identifies the test ROM used, its SHA-256 hash, the remaining mismatches, supporting evidence and reproduction procedure.
 
-| Check | CipherGBA observed | Supplied ROM expected |
-|---|---|---|
-| Hblank | `0x000004D3` | `0x000004D0` |
-| Flip 1 | `0x00000080` | `0x00000087` |
-| Flip 2 | `0x000003ED` | `0x000003EC` |
-| Flip 3 | `0x000000E3` | `0x000000E5` |
+[Accuracy and reproduction](docs/ACCURACY.md) · [HBlank timing investigation](docs/HBLANK_PHASE_TRACE.md) · [Release validation](docs/RELEASE_0.4_VALIDATION.md)
 
-Upstream reports document fragile HBlank expectations and mismatches on physical GBA hardware ([issue #19](https://github.com/mgba-emu/suite/issues/19), [issue #24](https://github.com/mgba-emu/suite/issues/24), [issue #27](https://github.com/mgba-emu/suite/issues/27)). These make test-suite issues a credible explanation for the four mismatches, rather than establishing four independent emulator defects. However, the exact observed values still require matched-ROM physical-hardware verification; a shared emulator timing discrepancy remains possible.
+## Game compatibility
 
-The raw score remains **6,994/6,998 (99.9428%)**. No unresolved assertion is counted as a pass, and no test-specific scoring adjustment or claim of 100% accuracy is made.
-
-[Accuracy and reproduction](docs/ACCURACY.md) · [HBlank timing investigation](docs/HBLANK_PHASE_TRACE.md) · [Validation](docs/VALIDATION.md)
+A comprehensive game ROM compatibility register has not yet been established. Diagnostic scores measure the recorded test assertions, not game startup compatibility, full-game playability or the percentage of GBA hardware accurately emulated.
 
 ## Getting started
 
@@ -97,7 +88,7 @@ cd CipherGBA
 ./run.sh
 ```
 
-Repository access is required to clone. On Ubuntu 22.04 substitute `libgtk-3-0` for `libgtk-3-0t64`. Use `CIPHERGBA_NATIVE_TUNING=OFF ./build.sh` for a portable build or configure CMake with `-DPIXELGBA_BUILD_GUI=OFF` for a core-only build.
+On Ubuntu 22.04 substitute `libgtk-3-0` for `libgtk-3-0t64`. Use `CIPHERGBA_NATIVE_TUNING=OFF ./build.sh` for a portable build or configure CMake with `-DPIXELGBA_BUILD_GUI=OFF` for a core-only build.
 
 [Platform support](docs/PLATFORMS.md) · [Development guide](docs/DEVELOPMENT.md) · [Performance](docs/PERFORMANCE.md)
 
@@ -133,9 +124,7 @@ Repository access is required to clone. On Ubuntu 22.04 substitute `libgtk-3-0` 
 | Screenshot | F9 |
 | Configure keyboard or controller | Settings → Controller configuration |
 
-Default generated runtime data is stored under `~/.local/share/HodgkinsStudios/CipherGBA/`, including BIOS files, battery saves, states, settings, cheats, TAS files, screenshots and recordings. Custom recording folders remain supported. Run `./CipherGBA --data-directory` to locate the exact data path. Legacy executable-relative data is imported once without deleting originals or overwriting newer files.
-
-[User guide](docs/FRONTEND.md) · [User data and migration](docs/USER_DATA.md)
+See the [user guide](docs/FRONTEND.md) and [user data guide](docs/USER_DATA.md) for configuration, save file locations and migration.
 
 ## Known limitations
 
@@ -156,6 +145,8 @@ Default generated runtime data is stored under `~/.local/share/HodgkinsStudios/C
 | [User data and migration](docs/USER_DATA.md) | [Performance](docs/PERFORMANCE.md) |
 | [Release notes](CHANGELOG.md) | [Validation](docs/VALIDATION.md) |
 | [Publishing](PUBLISHING.md) | [Release verification](docs/RELEASE_0.4_VALIDATION.md) |
+
+See the [documentation index](docs/README.md) for additional technical references.
 
 Source is separated into `CipherGBA_Core/` (hardware emulation and core API), `CipherGBA_Frontend/` (native Linux desktop frontend), and `.github/scripts/` (diagnostic and regression tooling).
 
