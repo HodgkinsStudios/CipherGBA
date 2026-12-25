@@ -29,7 +29,7 @@ CipherGBA is a Game Boy Advance emulator for Linux written in C++17 with a nativ
 
 **Source version:** v0.4.0.
 
-**Platform support:** Linux (x86-64, X11 or XWayland).
+**Platform support:** Linux (available), Windows and macOS (coming soon).
 
 ## Release highlights — v0.4.0
 
