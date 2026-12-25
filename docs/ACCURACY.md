@@ -1,6 +1,8 @@
-# Accuracy and verification
+# CipherGBA — Accuracy and verification
 
-CipherGBA implements both integrated BIOS HLE and original BIOS operation. The recorded full numerical suite baseline below was obtained with a privately supplied `suite.gba` and original 16 KiB BIOS; neither is included in the release. These are **observed suite scores**, not proof of universal hardware accuracy.
+[Documentation index](README.md) · [Project README](../README.md)
+
+CipherGBA implements both integrated BIOS HLE and original BIOS operation. The recorded full numerical suite baseline below was obtained with a separately supplied `suite.gba` and original 16 KiB BIOS; neither is included in the release. These are **observed suite scores**, not proof of universal hardware accuracy.
 
 ## Recorded scored results
 
@@ -24,9 +26,9 @@ These four checks remain **unresolved failures**. The same mismatch in both BIOS
 
 CP002 and CP003 reran all 13 scored categories in each BIOS mode using the unchanged core. Both checkpoints reproduced 6,994/6,998 with the same four HBlank failures. See [latest numerical evidence](verification/CP003/suite-summary.json) and [release validation](RELEASE_0.4_VALIDATION.md).
 
-## Test provenance and procedure
+## Test ROM identity and reproduction
 
-The supplied accuracy ROM tested in the recorded run had SHA-256:
+The recorded test used the GBA diagnostic suite (`suite.gba`); see the [upstream mGBA suite](https://github.com/mgba-emu/suite). The exact tested binary had SHA-256:
 
 `8cf68cd31c5468a70aca8a1c5b63dc372fe755c40b446cf6aa6d0fc6e3a1f035`
 
