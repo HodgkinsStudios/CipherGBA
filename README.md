@@ -44,8 +44,6 @@ All four unresolved assertions belong to one HBlank timing group with documented
 
 Six compact menus, Light/Dark/System appearance, unified preferences, keyboard and gamepad configuration, save states, screenshots, AVI capture, TAS recording and playback, and an integrated cheat manager.
 
-<p align="center"><img src="docs/images/main_window.png" width="700" alt="CipherGBA desktop interface" /></p>
-
 [Controller configuration](docs/images/desktop_controller_dark.png) · [Preferences](docs/images/desktop_preferences_dark.png) · [Cheat manager](docs/images/desktop_cheats.png)
 
 ## Hardware accuracy
