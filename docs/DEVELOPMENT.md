@@ -1,6 +1,10 @@
-# Development and optimization priorities
+# CipherGBA — Development guide
+
+[Documentation index](README.md) · [Build and installation](PLATFORMS.md)
 
 CipherGBA aims for native GBA timing (approximately 59.73 emulated frames per second) while preserving deterministic CPU/PPU/APU behavior, accurate battery saves and platform portability. **Sustained full-speed gameplay on every target machine has not been established.**
+
+## Implementation and verification
 
 | Area | Implementation | Verification still needed |
 | --- | --- | --- |
